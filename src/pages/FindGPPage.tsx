@@ -75,9 +75,9 @@ export function FindGPPage() {
       const isSelected = clinic.id === selectedClinic.id;
       const marker = L.circleMarker([clinic.latitude, clinic.longitude], {
         radius: isSelected ? 10 : 7,
-        color: isSelected ? '#0357a1' : '#334155',
-        fillColor: isSelected ? '#026ec7' : '#0e8ee6',
-        fillOpacity: isSelected ? 1 : 0.8,
+        color: isSelected ? '#0b7e78' : '#334155',
+        fillColor: isSelected ? '#0fa098' : '#4bc7be',
+        fillOpacity: isSelected ? 1 : 0.85,
         weight: isSelected ? 3 : 1.5,
       });
 

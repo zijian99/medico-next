@@ -1,19 +1,19 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-/* 统一品牌色板：将主色映射为沉稳清爽的医疗蓝（Clinical Blue），取代偏绿的默认 teal */
+/* 统一品牌色板：Tiffany Blue 轻奢诊所色系（核心标志色 #81D8D0 / #0FA098） */
 @theme {
-  --color-teal-50: #f0f7ff;
-  --color-teal-100: #e0effe;
-  --color-teal-200: #bae0fd;
-  --color-teal-300: #7cc8fb;
-  --color-teal-400: #38adf7;
-  --color-teal-500: #0e8ee6;
-  --color-teal-600: #026ec7;
-  --color-teal-700: #0357a1;
-  --color-teal-800: #074985;
-  --color-teal-900: #0c3d6e;
-  --color-teal-950: #082747;
+  --color-teal-50: #f0faf9;
+  --color-teal-100: #d9f3f0;
+  --color-teal-200: #b2e7e2;
+  --color-teal-300: #81d8d0;
+  --color-teal-400: #4bc7be;
+  --color-teal-500: #1bb3a8;
+  --color-teal-600: #0fa098;
+  --color-teal-700: #0b7e78;
+  --color-teal-800: #0d6460;
+  --color-teal-900: #104f4d;
+  --color-teal-950: #093232;
 }
 
 @keyframes page-enter {
@@ -79,7 +79,7 @@
   }
 
   body {
-    @apply bg-[#F5F9FC] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
+    @apply bg-[#F7FAFA] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
   }
 
   button,
@@ -132,7 +132,7 @@
 }
 
 .card-interactive {
-  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-teal-300/90 hover:shadow-[0_10px_24px_-12px_rgba(2,110,199,0.22)];
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-[0_12px_28px_-14px_rgba(15,160,152,0.28)];
 }
 
 .animate-page-enter {

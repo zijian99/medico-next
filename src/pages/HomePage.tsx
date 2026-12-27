@@ -53,7 +53,7 @@ export function HomePage() {
 
   return (
     <div className="space-y-14 py-4">
-      <section className="relative overflow-hidden rounded-3xl border border-teal-100 bg-gradient-to-br from-white via-[#F4F9FF] to-[#E6F2FE] p-8 text-slate-900 shadow-[0_12px_36px_-20px_rgba(2,110,199,0.22)] sm:p-12 lg:p-16">
+      <section className="relative overflow-hidden rounded-3xl border border-teal-200/80 bg-gradient-to-br from-white via-[#F1FBFA] to-[#DCF4F1] p-8 text-slate-900 shadow-[0_14px_40px_-22px_rgba(15,160,152,0.26)] sm:p-12 lg:p-16">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-teal-800 shadow-2xs">

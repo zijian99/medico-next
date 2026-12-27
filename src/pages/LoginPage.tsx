@@ -55,7 +55,7 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-12">
-      <div className="hidden flex-col justify-between bg-gradient-to-br from-teal-900 to-slate-900 p-10 text-white lg:col-span-5 lg:flex">
+      <div className="hidden flex-col justify-between bg-gradient-to-br from-[#0F5552] via-[#136D68] to-[#0B3C3B] p-10 text-white lg:col-span-5 lg:flex">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-teal-200">
             <ShieldCheck className="h-4 w-4" />
