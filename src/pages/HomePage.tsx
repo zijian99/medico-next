@@ -85,13 +85,13 @@ const FEATURED_DOCTORS = [
     bio: 'Focuses on migraines, gastric complaints, hypertension reviews, and preventive care.',
   },
   {
-    name: 'Dr. Aisha Rahman',
+    name: 'Dr. Chloe Ng',
     specialty: 'Family & Accessibility Care',
     mcr: 'MCR-24118F',
     exp: '8 yrs exp',
-    languages: 'English · Malay',
+    languages: 'English · Mandarin · Cantonese',
     fee: 'SGD 25',
-    avatar: ILLUSTRATIONS.docAisha,
+    avatar: ILLUSTRATIONS.docChloe,
     bio: 'Dedicated to patient-friendly primary care, senior consultations, and allergy management.',
   },
 ];

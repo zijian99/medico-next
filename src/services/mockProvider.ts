@@ -20,7 +20,7 @@ import type {
 } from '@/types/models';
 
 const DELIVERY_FEE_SGD = 8;
-const SESSION_STORE_KEY = 'medico_dev_mock_state_v3';
+const SESSION_STORE_KEY = 'medico_dev_mock_state_v4';
 
 // 仅在 DEV mock 模式使用的演示账号口令留存内存，绝不写入浏览器存储
 const demoPasswords = new Map<string, string>([
@@ -113,15 +113,15 @@ function createInitialStore(): MockStore {
       estimatedWaitMins: 7,
     },
     {
-      uid: 'doc-rahman',
-      name: 'Dr. Aisha Rahman',
-      email: 'aisha.rahman@medico.local',
+      uid: 'doc-chloe',
+      name: 'Dr. Chloe Ng',
+      email: 'chloe.ng@medico.local',
       specialty: 'Family & Accessibility Care',
       licenseNo: 'MCR-24118F',
       consultationFee: 25,
       bio: 'Experienced in patient-centered teleconsultations, senior care, and skin / allergy consultations.',
       yearsExperience: 8,
-      languages: ['English', 'Malay'],
+      languages: ['English', 'Mandarin', 'Cantonese'],
       available: true,
       estimatedWaitMins: 5,
     },
@@ -291,8 +291,8 @@ function createInitialStore(): MockStore {
       id: 'appt-seed-2',
       patientId: 'patient-demo-1',
       patientName: 'Alex Tan',
-      doctorId: 'doc-rahman',
-      doctorName: 'Dr. Aisha Rahman',
+      doctorId: 'doc-chloe',
+      doctorName: 'Dr. Chloe Ng',
       doctorSpecialty: 'Family & Accessibility Care',
       date: getDateOffset(2),
       timeSlot: '10:30',

@@ -84,8 +84,8 @@ export function AboutPage() {
                 className="h-44 w-auto object-contain transition-transform duration-300 hover:-translate-y-1"
               />
               <img
-                src={ILLUSTRATIONS.docAisha}
-                alt="Dr. Aisha Rahman chibi"
+                src={ILLUSTRATIONS.docChloe}
+                alt="Dr. Chloe Ng chibi"
                 className="h-40 w-auto object-contain transition-transform duration-300 hover:-translate-y-1"
               />
             </div>
