@@ -289,7 +289,7 @@ export function DoctorWorkbenchPage() {
   }, [consultation]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages.length]);
 
   useEffect(() => {

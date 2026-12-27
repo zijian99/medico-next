@@ -100,7 +100,7 @@ export function DoctorChatPage() {
   }, [consultationId]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages.length]);
 
   useEffect(() => {
