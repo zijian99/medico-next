@@ -60,7 +60,7 @@ export async function lookupPostalCode(
   }
 
   if (!postalIndexCache) {
-    const response = await fetch('/data/postal-index.json');
+    const response = await fetch(`${import.meta.env.BASE_URL}data/postal-index.json`);
     if (!response.ok) {
       throw new Error('Unable to load Singapore postal index.');
     }

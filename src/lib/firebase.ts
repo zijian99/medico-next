@@ -12,8 +12,14 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 
+// 生产环境仅在显式开启 VITE_DEMO_MODE=true 时启用纯前端交互演示模式；
+// 本地开发支持 VITE_USE_MOCK=true 或 VITE_DEMO_MODE=true。
+export const isInteractiveDemoMode =
+  import.meta.env.VITE_DEMO_MODE === 'true';
+
 export const isMockBackendEnabled =
-  import.meta.env.DEV && import.meta.env.VITE_USE_MOCK === 'true';
+  isInteractiveDemoMode ||
+  (import.meta.env.DEV && import.meta.env.VITE_USE_MOCK === 'true');
 
 export const isFirebaseEmulatorEnabled =
   !isMockBackendEnabled &&
@@ -40,7 +46,7 @@ function getFirebaseConfig() {
   };
 }
 
-// 仅在非 mock 模式下初始化 Firebase，避免纯本地 mock 触发无效网络请求
+// 仅在非 mock 模式下初始化 Firebase，避免纯前端 Demo 触发无效网络请求
 export function getFirebaseClients(): { app: FirebaseApp; auth: Auth; db: Firestore } {
   if (!appInstance) {
     appInstance = initializeApp(getFirebaseConfig());

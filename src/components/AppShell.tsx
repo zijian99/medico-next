@@ -10,14 +10,18 @@ import {
   LogOut,
   MapPin,
   MessageSquare,
+  RotateCcw,
   Stethoscope,
   User,
 } from 'lucide-react';
 import { useAccessibility, type FontScale } from '@/contexts/AccessibilityContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/contexts/ToastContext';
+import { resetMockDemoState } from '@/services/mockProvider';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { user, backendMode, signOut } = useAuth();
+  const { toast } = useToast();
   const {
     fontScale,
     highContrast,
@@ -108,9 +112,26 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
 
             {backendMode !== 'firebase' && (
-              <span className="hidden rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 sm:inline-flex">
-                {backendMode === 'mock' ? 'Local Demo Mode' : 'Firebase Emulator'}
-              </span>
+              <div className="hidden items-center gap-1.5 sm:inline-flex">
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                  {backendMode === 'mock' ? 'Interactive Demo' : 'Firebase Emulator'}
+                </span>
+                {backendMode === 'mock' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetMockDemoState();
+                      toast('Demo clinic data reset to initial state.', 'info');
+                      navigate('/');
+                    }}
+                    title="Reset demo clinic data"
+                    className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:border-teal-300 hover:text-teal-800"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
             )}
           </div>
 

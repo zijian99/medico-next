@@ -1,9 +1,11 @@
+const BASE = import.meta.env.BASE_URL;
+
 export const ILLUSTRATIONS = {
-  heroDoctor: '/illustrations/hero-doctor.webp',
-  careDelivery: '/illustrations/care-delivery.webp',
-  docEvelyn: '/illustrations/doc-evelyn.webp',
-  docMarcus: '/illustrations/doc-marcus.webp',
-  docChloe: '/illustrations/doc-chloe.webp',
+  heroDoctor: `${BASE}illustrations/hero-doctor.webp`,
+  careDelivery: `${BASE}illustrations/care-delivery.webp`,
+  docEvelyn: `${BASE}illustrations/doc-evelyn.webp`,
+  docMarcus: `${BASE}illustrations/doc-marcus.webp`,
+  docChloe: `${BASE}illustrations/doc-chloe.webp`,
 } as const;
 
 export function getDoctorIllustration(doctorId: string, doctorName?: string): string {

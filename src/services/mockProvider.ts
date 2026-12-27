@@ -418,6 +418,18 @@ function notifyConsultation(consultationId: string) {
   listeners.forEach((cb) => cb(snap));
 }
 
+export function resetMockDemoState() {
+  try {
+    sessionStorage.removeItem(SESSION_STORE_KEY);
+  } catch (err) {
+    console.error('Failed to clear mock session store:', err);
+  }
+  store = createInitialStore();
+  notifyAuth();
+  consultListeners.forEach((_, consultId) => notifyConsultation(consultId));
+  messageListeners.forEach((_, consultId) => notifyMessages(consultId));
+}
+
 export const mockDataProvider: MedicoDataProvider = {
   subscribeAuth(callback) {
     authListeners.add(callback);
