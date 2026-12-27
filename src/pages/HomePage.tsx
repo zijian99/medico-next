@@ -21,6 +21,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { ILLUSTRATIONS } from '@/lib/illustrations';
 
 const CLINIC_METRICS = [
   { value: '4–7 mins', label: 'Average live doctor wait' },
@@ -70,6 +71,7 @@ const FEATURED_DOCTORS = [
     exp: '11 yrs exp',
     languages: 'English · Mandarin',
     fee: 'SGD 25',
+    avatar: ILLUSTRATIONS.docEvelyn,
     bio: 'Experienced in acute respiratory care, dermatology, and accessible teleconsultations.',
   },
   {
@@ -79,6 +81,7 @@ const FEATURED_DOCTORS = [
     exp: '9 yrs exp',
     languages: 'English · Mandarin · Hokkien',
     fee: 'SGD 32',
+    avatar: ILLUSTRATIONS.docMarcus,
     bio: 'Focuses on migraines, gastric complaints, hypertension reviews, and preventive care.',
   },
   {
@@ -88,6 +91,7 @@ const FEATURED_DOCTORS = [
     exp: '8 yrs exp',
     languages: 'English · Malay',
     fee: 'SGD 25',
+    avatar: ILLUSTRATIONS.docAisha,
     bio: 'Dedicated to patient-friendly primary care, senior consultations, and allergy management.',
   },
 ];
@@ -215,25 +219,33 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-teal-100 bg-white/95 p-6 shadow-[0_8px_28px_-14px_rgba(12,61,110,0.16)]">
-              <p className="text-xs font-bold tracking-wider text-teal-700 uppercase">
-                Complete Online Clinic Flow
-              </p>
-              <ul className="mt-4 space-y-3.5 text-sm">
-                {[
-                  'Emergency red-flag screening before every consult',
-                  'AI-assisted symptom intake & front/back body map',
-                  'Drug allergy & cross-reactivity guard for doctors',
-                  'Live chat with browser voice-to-text dictation',
-                  'Printable Digital Medical Certificate (e-MC) & Receipt',
-                  'Interactive Singapore polyclinic map (NHG & SingHealth)',
-                ].map((line) => (
-                  <li key={line} className="flex items-start gap-2.5 text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="relative flex flex-col items-center">
+              <div className="relative flex w-full items-center justify-center rounded-3xl border border-teal-100/90 bg-white/80 p-5 shadow-[0_12px_32px_-16px_rgba(15,160,152,0.28)] backdrop-blur-sm">
+                <img
+                  src={ILLUSTRATIONS.heroDoctor}
+                  alt="MediCo chibi clinic doctor holding digital tablet"
+                  className="h-72 w-auto object-contain drop-shadow-[0_10px_18px_rgba(15,160,152,0.18)] transition-transform duration-300 hover:scale-[1.03] sm:h-80"
+                />
+              </div>
+
+              <div className="-mt-6 z-10 w-[94%] rounded-2xl border border-teal-100 bg-white/95 p-5 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.14)]">
+                <p className="text-[11px] font-bold tracking-wider text-teal-700 uppercase">
+                  Complete Online Clinic Flow
+                </p>
+                <div className="mt-3 grid gap-2 text-xs text-slate-700 sm:grid-cols-2">
+                  {[
+                    '995 Red-flag safety check',
+                    'AI symptom body map',
+                    'Allergy conflict guard',
+                    'Printable e-MC & delivery',
+                  ].map((line) => (
+                    <span key={line} className="flex items-center gap-1.5 font-medium">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                      <span>{line}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -345,34 +357,44 @@ export function HomePage() {
 
         <div className="grid gap-5 md:grid-cols-3">
           {FEATURED_DOCTORS.map((doc) => (
-            <div key={doc.mcr} className="card-interactive flex flex-col justify-between p-6">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    Available Online
-                  </span>
-                  <span className="text-sm font-bold text-slate-900">{doc.fee}</span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{doc.name}</h3>
-                <p className="text-xs font-semibold text-teal-700">{doc.specialty}</p>
-                <p className="mt-1 text-xs text-slate-400">
-                  {doc.mcr} · {doc.exp}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{doc.bio}</p>
+            <div key={doc.mcr} className="card-interactive flex flex-col justify-between overflow-hidden">
+              <div className="relative flex h-56 items-end justify-center bg-gradient-to-b from-teal-50/90 via-[#F2FBFA] to-white px-4 pt-4">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-2xs">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Available
+                </span>
+                <span className="absolute top-4 right-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-900 shadow-2xs">
+                  {doc.fee}
+                </span>
+                <img
+                  src={doc.avatar}
+                  alt={doc.name}
+                  className="h-48 w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
+                />
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 text-teal-600" />
-                  {doc.languages}
-                </span>
-                <Link
-                  to="/login"
-                  className="font-semibold text-teal-700 hover:underline"
-                >
-                  Consult →
-                </Link>
+              <div className="flex flex-1 flex-col justify-between p-6 pt-4">
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900">{doc.name}</h3>
+                  <p className="text-xs font-semibold text-teal-700">{doc.specialty}</p>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {doc.mcr} · {doc.exp}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{doc.bio}</p>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Globe className="h-3.5 w-3.5 text-teal-600" />
+                    {doc.languages}
+                  </span>
+                  <Link
+                    to="/login"
+                    className="font-semibold text-teal-700 hover:underline"
+                  >
+                    Consult →
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
@@ -417,16 +439,28 @@ export function HomePage() {
 
         <div className="card-surface flex flex-col justify-between p-8">
           <div>
-            <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-              Medication Fulfillment
-            </span>
-            <h2 className="mt-4 text-2xl font-bold text-slate-900">
-              SGD 8 Delivery <span className="text-sm font-normal text-slate-500">or Free Pickup</span>
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Every prescription is allergy-checked before dispensing and billed transparently with
-              an itemized receipt.
-            </p>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div>
+                <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">
+                  Medication Fulfillment
+                </span>
+                <h2 className="mt-4 text-2xl font-bold text-slate-900">
+                  SGD 8 Delivery{' '}
+                  <span className="text-sm font-normal text-slate-500">or Free Pickup</span>
+                </h2>
+                <p className="mt-2 max-w-md text-sm text-slate-600">
+                  Every prescription is allergy-checked before dispensing and billed transparently
+                  with an itemized receipt.
+                </p>
+              </div>
+              <div className="shrink-0 overflow-hidden rounded-2xl border border-teal-100 bg-teal-50/50 p-1.5">
+                <img
+                  src={ILLUSTRATIONS.careDelivery}
+                  alt="MediCo chibi medication delivery mascot"
+                  className="h-28 w-28 rounded-xl object-cover"
+                />
+              </div>
+            </div>
             <div className="mt-5 space-y-3">
               <div className="flex items-start gap-3 rounded-2xl bg-slate-50 p-4">
                 <Truck className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />

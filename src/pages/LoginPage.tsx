@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, ShieldCheck, Sparkles, Stethoscope, User } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
+import { ILLUSTRATIONS } from '@/lib/illustrations';
 import type { UserRole } from '@/types/models';
 
 export function LoginPage() {
@@ -61,13 +62,23 @@ export function LoginPage() {
             <ShieldCheck className="h-4 w-4" />
             <span>Encrypted Telehealth Portal</span>
           </div>
-          <h2 className="mt-6 text-2xl font-bold leading-snug">
+          <h2 className="mt-5 text-2xl font-bold leading-snug">
             Modern care for patients and clinicians.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-teal-100/85">
+          <p className="mt-2.5 text-sm leading-relaxed text-teal-100/85">
             Access pre-consultation triage, live clinical consultations, digital MCs, and
             e-prescriptions from one unified platform.
           </p>
+        </div>
+
+        <div className="my-5 flex justify-center">
+          <div className="rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+            <img
+              src={role === 'doctor' ? ILLUSTRATIONS.docMarcus : ILLUSTRATIONS.heroDoctor}
+              alt="MediCo chibi clinician"
+              className="h-48 w-auto object-contain drop-shadow-md transition-transform duration-300 hover:scale-105"
+            />
+          </div>
         </div>
 
         <div className="rounded-2xl border border-white/15 bg-white/10 p-4 text-xs text-teal-100">

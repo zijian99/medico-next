@@ -16,6 +16,7 @@ import {
 import { BodyMap, getBodyPartLabel } from '@/components/BodyMap';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
+import { getDoctorIllustration } from '@/lib/illustrations';
 import { aiClinicalProvider, type AiTriageSuggestion } from '@/services/aiProvider';
 import { dataProvider } from '@/services/dataProvider';
 import type {
@@ -630,11 +631,22 @@ export function TriagePage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-base font-bold text-slate-900">{doctor.name}</h3>
-                  <p className="text-xs font-medium text-teal-700">{doctor.specialty}</p>
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    MCR: {doctor.licenseNo} · {doctor.yearsExperience} yrs exp
-                  </p>
+                  <div className="mt-3 flex items-center gap-3">
+                    <div className="flex h-16 w-16 shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-teal-100 bg-teal-50/70 pt-1">
+                      <img
+                        src={getDoctorIllustration(doctor.uid, doctor.name)}
+                        alt={doctor.name}
+                        className="h-15 w-auto object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">{doctor.name}</h3>
+                      <p className="text-xs font-medium text-teal-700">{doctor.specialty}</p>
+                      <p className="mt-0.5 text-[11px] text-slate-400">
+                        MCR: {doctor.licenseNo} · {doctor.yearsExperience} yrs exp
+                      </p>
+                    </div>
+                  </div>
                   <p className="mt-3 text-xs leading-relaxed text-slate-600">{doctor.bio}</p>
 
                   <div className="mt-4 space-y-1.5 text-xs text-slate-500">

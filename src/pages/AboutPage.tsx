@@ -11,6 +11,7 @@ import {
   Sparkles,
   Stethoscope,
 } from 'lucide-react';
+import { ILLUSTRATIONS } from '@/lib/illustrations';
 
 export function AboutPage() {
   const suitableFor = [
@@ -53,20 +54,42 @@ export function AboutPage() {
   return (
     <div className="w-full space-y-8">
       <section className="rounded-3xl border border-teal-200/80 bg-gradient-to-br from-white via-[#F1FBFA] to-[#DCF4F1] p-8 sm:p-12">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1 text-xs font-semibold text-teal-800">
-            <ShieldCheck className="h-4 w-4 text-teal-600" />
-            <span>Clinical Governance, Safety &amp; Accessibility</span>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1 text-xs font-semibold text-teal-800">
+              <ShieldCheck className="h-4 w-4 text-teal-600" />
+              <span>Clinical Governance, Safety &amp; Accessibility</span>
+            </div>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              About MediCo Online Clinic
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              MediCo is an accessible Singapore remote primary-care platform connecting patients with
+              licensed doctors for everyday medical consultations. From interactive body-map triage
+              and allergy-safe prescribing to printable Digital MCs and nearby polyclinic navigation,
+              every step is built for clinical clarity and ease of use across all age groups.
+            </p>
           </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            About MediCo Online Clinic
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            MediCo is an accessible Singapore remote primary-care platform connecting patients with
-            licensed doctors for everyday medical consultations. From interactive body-map triage
-            and allergy-safe prescribing to printable Digital MCs and nearby polyclinic navigation,
-            every step is built for clinical clarity and ease of use across all age groups.
-          </p>
+
+          <div className="lg:col-span-5">
+            <div className="flex items-end justify-center gap-2 rounded-2xl border border-teal-100 bg-white/85 px-4 pt-6 pb-3 shadow-xs">
+              <img
+                src={ILLUSTRATIONS.docEvelyn}
+                alt="Dr. Evelyn Tan chibi"
+                className="h-40 w-auto object-contain transition-transform duration-300 hover:-translate-y-1"
+              />
+              <img
+                src={ILLUSTRATIONS.docMarcus}
+                alt="Dr. Marcus Lim chibi"
+                className="h-44 w-auto object-contain transition-transform duration-300 hover:-translate-y-1"
+              />
+              <img
+                src={ILLUSTRATIONS.docAisha}
+                alt="Dr. Aisha Rahman chibi"
+                className="h-40 w-auto object-contain transition-transform duration-300 hover:-translate-y-1"
+              />
+            </div>
+          </div>
         </div>
       </section>
 

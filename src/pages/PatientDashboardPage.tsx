@@ -13,6 +13,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { ILLUSTRATIONS } from '@/lib/illustrations';
 import { dataProvider } from '@/services/dataProvider';
 import type { Appointment, Consultation } from '@/types/models';
 
@@ -58,23 +59,32 @@ export function PatientDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-semibold tracking-wider text-teal-700 uppercase">
-            Patient Health Hub
-          </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Good day, {user?.username}
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Start a screened teleconsultation, manage bookings, or download your digital MC &
-            prescriptions.
-          </p>
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-teal-200/70 bg-gradient-to-r from-white via-[#F3FBFA] to-[#E2F6F4] p-6 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-4">
+          <div className="hidden h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-2xl border border-teal-100 bg-white/90 pt-1 shadow-2xs sm:flex">
+            <img
+              src={ILLUSTRATIONS.heroDoctor}
+              alt="MediCo mascot"
+              className="h-19 w-auto object-contain"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-semibold tracking-wider text-teal-700 uppercase">
+              Patient Health Hub
+            </p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Good day, {user?.username}
+            </h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Start a screened teleconsultation, manage bookings, or download your digital MC &amp;
+              prescriptions.
+            </p>
+          </div>
         </div>
 
         <Link
           to="/triage"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-teal-700"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-teal-700"
         >
           <Activity className="h-4 w-4" />
           <span>Start New Consultation</span>
