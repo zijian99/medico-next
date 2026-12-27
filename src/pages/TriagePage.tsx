@@ -193,7 +193,7 @@ export function TriagePage() {
       : doctors.filter((d) => d.specialty === specialtyFilter);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="w-full space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-wider text-teal-700 uppercase">

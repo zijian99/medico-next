@@ -16,7 +16,7 @@ export function AboutPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="w-full space-y-6">
       <section className="card-surface p-8">
         <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
           <ShieldCheck className="h-4 w-4" />

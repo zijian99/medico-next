@@ -236,7 +236,7 @@ export function FindGPPage() {
             )}
           </div>
 
-          <div className="max-h-[460px] space-y-2.5 overflow-y-auto pr-1">
+          <div className="max-h-[calc(100vh-20rem)] min-h-[460px] space-y-2.5 overflow-y-auto pr-1">
             {clinics.map((clinic) => {
               const active = clinic.id === selectedClinic.id;
               return (
@@ -297,7 +297,7 @@ export function FindGPPage() {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
-          <div ref={mapContainerRef} className="z-0 h-[540px] w-full flex-1" />
+          <div ref={mapContainerRef} className="z-0 h-[calc(100vh-15rem)] min-h-[580px] w-full flex-1" />
         </div>
       </div>
     </div>

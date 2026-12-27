@@ -95,7 +95,7 @@ export function BillingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="mx-auto max-w-5xl space-y-5">
       <div className="no-print flex items-center justify-between">
         <Link
           to="/records"

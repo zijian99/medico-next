@@ -97,7 +97,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto max-w-lg">
+    <div className="mx-auto max-w-2xl">
       <div className="card-surface p-8 sm:p-10">
         <h1 className="text-2xl font-bold text-slate-900">Create Patient Account</h1>
         <p className="mt-1 text-sm text-slate-600">

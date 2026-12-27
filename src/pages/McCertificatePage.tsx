@@ -37,7 +37,7 @@ export function McCertificatePage() {
   const { mc } = consultation;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="mx-auto max-w-4xl space-y-5">
       <div className="no-print flex items-center justify-between">
         <Link
           to="/records"

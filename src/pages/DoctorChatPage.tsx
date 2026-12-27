@@ -194,7 +194,7 @@ export function DoctorChatPage() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      <div className="flex h-[76vh] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-8">
+      <div className="flex h-[calc(100vh-10.5rem)] min-h-[600px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-8">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
             <div className="flex items-center gap-2">

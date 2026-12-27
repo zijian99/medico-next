@@ -90,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-[1840px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
               to={user ? (user.role === 'doctor' ? '/doctor' : '/dashboard') : '/'}
@@ -275,13 +275,13 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-6 pb-24 sm:px-6 lg:pb-12"
+        className="mx-auto w-full max-w-[1840px] flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pb-10"
       >
         {children}
       </main>
 
       <footer className="no-print hidden border-t border-slate-200/80 bg-white py-6 lg:block">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 text-xs text-slate-500">
+        <div className="mx-auto flex w-full max-w-[1840px] items-center justify-between px-8 text-xs text-slate-500">
           <p>
             MediCo Singapore Online Clinic · For non-emergency care. Call{' '}
             <strong className="text-slate-700">995</strong> for life-threatening emergencies.

@@ -198,7 +198,7 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="w-full space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Health Profile & Settings</h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -323,7 +323,7 @@ export function ProfilePage() {
       )}
 
       {tab === 'account' && (
-        <form key="tab-account" onSubmit={handleProfileSubmit} className="animate-step-enter card-surface max-w-xl space-y-4 p-6 sm:p-8">
+        <form key="tab-account" onSubmit={handleProfileSubmit} className="animate-step-enter card-surface max-w-3xl space-y-4 p-6 sm:p-8">
           <h2 className="text-base font-bold text-slate-900">Contact & Address Details</h2>
           <div>
             <label htmlFor="prof-name" className="block text-sm font-medium text-slate-700">
@@ -392,7 +392,7 @@ export function ProfilePage() {
       )}
 
       {tab === 'security' && (
-        <form key="tab-security" onSubmit={handlePasswordSubmit} className="animate-step-enter card-surface max-w-xl space-y-4 p-6 sm:p-8">
+        <form key="tab-security" onSubmit={handlePasswordSubmit} className="animate-step-enter card-surface max-w-3xl space-y-4 p-6 sm:p-8">
           <h2 className="text-base font-bold text-slate-900">Change Password</h2>
           <p className="text-xs text-slate-500">
             For account security, you will be signed out after updating your password.

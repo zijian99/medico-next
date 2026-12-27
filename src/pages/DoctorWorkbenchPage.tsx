@@ -614,7 +614,7 @@ export function DoctorWorkbenchPage() {
       {/* Spacious 2-Column Clinical Split (45% Chat / 55% Spacious Clinical Workspace) */}
       <div className="grid items-start gap-5 lg:grid-cols-12">
         {/* Left: Live Patient Chat */}
-        <section className="card-surface flex h-[74vh] flex-col overflow-hidden lg:col-span-5">
+        <section className="card-surface flex h-[calc(100vh-14.5rem)] min-h-[600px] flex-col overflow-hidden lg:col-span-5">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
             <h2 className="text-sm font-bold text-slate-900">Live Consultation Chat</h2>
             <span
@@ -723,7 +723,7 @@ export function DoctorWorkbenchPage() {
         </section>
 
         {/* Right: Spacious 4-Tab Clinical Workspace */}
-        <section className="card-surface flex min-h-[74vh] flex-col overflow-hidden lg:col-span-7">
+        <section className="card-surface flex min-h-[calc(100vh-14.5rem)] flex-col overflow-hidden lg:col-span-7">
           <div className="grid grid-cols-2 gap-1.5 border-b border-slate-200 bg-slate-50 p-2 sm:grid-cols-4">
             {(
               [
