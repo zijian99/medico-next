@@ -10,11 +10,13 @@ import {
   Globe,
   MapPin,
   PhoneCall,
+  Sparkles,
   Stethoscope,
 } from 'lucide-react';
 import { BodyMap, getBodyPartLabel } from '@/components/BodyMap';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
+import { aiClinicalProvider, type AiTriageSuggestion } from '@/services/aiProvider';
 import { dataProvider } from '@/services/dataProvider';
 import type {
   BodyPartId,
@@ -69,6 +71,10 @@ export function TriagePage() {
   const [temperature, setTemperature] = useState('');
   const [notes, setNotes] = useState('');
 
+  const [aiInput, setAiInput] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiSuggestion, setAiSuggestion] = useState<AiTriageSuggestion | null>(null);
+
   const [savedReport, setSavedReport] = useState<SymptomReport | null>(null);
   const [doctors, setDoctors] = useState<DoctorProfile[]>([]);
   const [specialtyFilter, setSpecialtyFilter] = useState('All');
@@ -99,6 +105,35 @@ export function TriagePage() {
     setSymptoms((prev) =>
       prev.includes(symptom) ? prev.filter((x) => x !== symptom) : [...prev, symptom]
     );
+  };
+
+  const handleAiParse = async (sampleText?: string) => {
+    const queryText = (sampleText ?? aiInput).trim();
+    if (!queryText || aiLoading) return;
+    if (sampleText) setAiInput(sampleText);
+
+    setAiLoading(true);
+    try {
+      const suggestion = await aiClinicalProvider.parseTriageFromText(queryText);
+      setAiSuggestion(suggestion);
+      setBodyParts(suggestion.bodyParts);
+      setSymptoms(suggestion.symptoms);
+      setSeverity(suggestion.severity);
+      setDuration(suggestion.duration);
+      if (suggestion.temperatureC) {
+        setTemperature(String(suggestion.temperatureC));
+      }
+      setNotes((prev) => (prev.trim() ? prev : queryText));
+      if (suggestion.redFlagDetected) {
+        toast('Emergency red-flag keywords detected — please review urgent warning.', 'error');
+      } else {
+        toast('AI auto-filled your body map & symptom fields. Please verify below.', 'success');
+      }
+    } catch {
+      toast('Unable to parse symptoms right now. Please select manually below.', 'error');
+    } finally {
+      setAiLoading(false);
+    }
   };
 
   const handleSaveIntake = async () => {
@@ -290,7 +325,94 @@ export function TriagePage() {
       )}
 
       {step === 2 && (
-        <section key="step-2" className="animate-step-enter card-surface grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
+        <div key="step-2" className="animate-step-enter space-y-5">
+          <section className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50/90 via-white to-teal-50/60 p-5 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-600 text-white">
+                  <Sparkles className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="text-sm font-bold text-slate-900">
+                    AI Smart Intake Helper
+                  </h2>
+                  <p className="text-xs text-slate-600">
+                    Describe how you feel in one sentence — AI will pre-fill the body map and
+                    symptom checklist for you.
+                  </p>
+                </div>
+              </div>
+              <span className="rounded-full border border-teal-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">
+                {aiSuggestion?.source === 'gemini' ? 'Gemini AI' : 'Local Clinical AI'}
+              </span>
+            </div>
+
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <input
+                type="text"
+                value={aiInput}
+                onChange={(e) => setAiInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAiParse();
+                  }
+                }}
+                placeholder="e.g. Dry cough and sore throat for 2 days, 37.8°C, mild fatigue..."
+                className="flex-1 rounded-xl border border-teal-200 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+              />
+              <button
+                type="button"
+                disabled={aiLoading || !aiInput.trim()}
+                onClick={() => handleAiParse()}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-40"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>{aiLoading ? 'Analyzing...' : 'Auto-Fill'}</span>
+              </button>
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {[
+                'Sore throat and dry cough for 2 days, 37.8°C, mild fatigue',
+                'Stomach cramping and nausea since last night, severity 6/10',
+                'Throbbing headache and dizziness today from screen strain',
+              ].map((example) => (
+                <button
+                  key={example}
+                  type="button"
+                  onClick={() => handleAiParse(example)}
+                  className="rounded-full border border-teal-200/80 bg-white px-2.5 py-1 text-[11px] font-medium text-teal-800 hover:bg-teal-50"
+                >
+                  Try: &ldquo;{example.slice(0, 38)}…&rdquo;
+                </button>
+              ))}
+            </div>
+
+            {aiSuggestion && (
+              <div className="animate-step-enter mt-3 space-y-2.5">
+                {aiSuggestion.redFlagDetected && (
+                  <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs font-semibold text-rose-900">
+                    Emergency Warning: {aiSuggestion.redFlagReason} Please call 995 or visit A&amp;E
+                    immediately instead of using teleconsultation.
+                  </div>
+                )}
+                <div className="rounded-xl border border-teal-100 bg-white/90 p-3 text-xs text-slate-700">
+                  <p className="font-semibold text-teal-900">{aiSuggestion.triageSummary}</p>
+                  <p className="mt-2 font-medium text-slate-500">
+                    Helpful details to mention to your doctor:
+                  </p>
+                  <ul className="mt-1 space-y-1 text-slate-600">
+                    {aiSuggestion.followUpQuestions.map((q) => (
+                      <li key={q}>• {q}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </section>
+
+        <section className="card-surface grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
           <div className="flex flex-col items-center rounded-2xl bg-slate-50 p-6 lg:col-span-5">
             <BodyMap selected={bodyParts} onToggle={toggleBodyPart} />
             <div className="mt-4 flex flex-wrap justify-center gap-1.5">
@@ -424,7 +546,7 @@ export function TriagePage() {
               </button>
               <button
                 type="button"
-                disabled={submitting}
+                disabled={submitting || Boolean(aiSuggestion?.redFlagDetected)}
                 onClick={handleSaveIntake}
                 className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
               >
@@ -434,6 +556,7 @@ export function TriagePage() {
             </div>
           </div>
         </section>
+        </div>
       )}
 
       {step === 3 && (

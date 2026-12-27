@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertTriangle,
   CreditCard,
   FileCheck2,
   MapPin,
   Pill,
   Receipt,
+  Sparkles,
   Stethoscope,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import {
+  aiClinicalProvider,
+  type AiPatientExplanation,
+} from '@/services/aiProvider';
 import { dataProvider } from '@/services/dataProvider';
 import type { Consultation } from '@/types/models';
 
@@ -16,6 +22,28 @@ export function RecordsPage() {
   const { user } = useAuth();
   const [consultations, setConsultations] = useState<Consultation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [explanations, setExplanations] = useState<Record<string, AiPatientExplanation>>({});
+  const [explainingId, setExplainingId] = useState<string | null>(null);
+
+  const handleExplain = async (item: Consultation) => {
+    if (explanations[item.id]) {
+      setExplanations((prev) => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
+      return;
+    }
+    setExplainingId(item.id);
+    try {
+      const result = await aiClinicalProvider.explainConsultationForPatient(item);
+      setExplanations((prev) => ({ ...prev, [item.id]: result }));
+    } catch (err) {
+      console.error('Failed to generate plain-language guide:', err);
+    } finally {
+      setExplainingId(null);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -85,6 +113,22 @@ export function RecordsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleExplain(item)}
+                    disabled={explainingId === item.id}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-50"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>
+                      {explainingId === item.id
+                        ? 'Explaining...'
+                        : explanations[item.id]
+                          ? 'Hide AI Guide'
+                          : 'Explain in Plain Language'}
+                    </span>
+                  </button>
+
                   {item.mc && (
                     <Link
                       to={`/records/mc/${item.id}`}
@@ -172,6 +216,61 @@ export function RecordsPage() {
                   )}
                 </div>
               </div>
+
+              {explanations[item.id] && (
+                <div className="animate-step-enter border-t border-teal-100 bg-teal-50/45 px-6 py-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-900">
+                      <Sparkles className="h-4 w-4 text-teal-600" />
+                      <span>Plain-Language Care Guide</span>
+                    </h3>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 shadow-2xs">
+                      {explanations[item.id].source === 'gemini' ? 'Gemini AI' : 'Local Clinical AI'}
+                    </span>
+                  </div>
+
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                    {explanations[item.id].whatItMeans}
+                  </p>
+
+                  {explanations[item.id].medicationGuide.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                        Your Simple Medication Schedule
+                      </p>
+                      <div className="grid gap-2.5 md:grid-cols-2">
+                        {explanations[item.id].medicationGuide.map((med) => (
+                          <div
+                            key={med.name}
+                            className="rounded-xl border border-teal-100 bg-white p-3.5 text-xs"
+                          >
+                            <p className="font-bold text-slate-900">{med.name}</p>
+                            <p className="mt-1 font-semibold text-teal-700">{med.schedule}</p>
+                            <p className="mt-1 text-slate-600">{med.plainInstructions}</p>
+                            <p className="mt-1.5 text-[11px] text-slate-500">{med.allergyNote}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950">
+                    <p className="flex items-center gap-1.5 font-bold">
+                      <AlertTriangle className="h-3.5 w-3.5 text-amber-700" />
+                      <span>When to seek urgent / in-person review</span>
+                    </p>
+                    <ul className="mt-1.5 space-y-1">
+                      {explanations[item.id].whenToSeekCare.map((line) => (
+                        <li key={line}>• {line}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="mt-3 text-[11px] text-slate-500">
+                    {explanations[item.id].disclaimer}
+                  </p>
+                </div>
+              )}
             </article>
           ))}
         </div>

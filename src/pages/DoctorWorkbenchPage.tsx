@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
+  AlertOctagon,
   ArrowLeft,
   CheckCircle2,
   ClipboardList,
@@ -9,11 +10,16 @@ import {
   Plus,
   Send,
   ShieldAlert,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { BodyMap, getBodyPartLabel } from '@/components/BodyMap';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
+import {
+  aiClinicalProvider,
+  type AiDoctorBrief,
+} from '@/services/aiProvider';
 import { dataProvider } from '@/services/dataProvider';
 import type { ChatMessage, Consultation, PrescriptionItem } from '@/types/models';
 
@@ -56,6 +62,22 @@ const COMMON_MEDS: Array<Omit<PrescriptionItem, 'id'>> = [
     duration: '3 days',
     instructions: 'Sip slowly to stay hydrated.',
     price: 5,
+  },
+  {
+    name: 'Amoxicillin 500mg Capsule',
+    dosage: '1 capsule',
+    frequency: '3 times daily for bacterial infection',
+    duration: '5 days',
+    instructions: 'Complete full course (Penicillin class — allergy-checked).',
+    price: 14,
+  },
+  {
+    name: 'Ibuprofen 400mg Tablet',
+    dosage: '1 tablet',
+    frequency: 'Every 8 hours after food PRN',
+    duration: '5 days',
+    instructions: 'NSAID anti-inflammatory (allergy-checked).',
+    price: 8,
   },
 ];
 
@@ -101,6 +123,10 @@ export function DoctorWorkbenchPage() {
   const [mcRemarks, setMcRemarks] = useState('Unfit for duty / school. Advised rest and recovery.');
   const [publishing, setPublishing] = useState(false);
 
+  const [aiBrief, setAiBrief] = useState<AiDoctorBrief | null>(null);
+  const [draftingSoap, setDraftingSoap] = useState(false);
+  const [isAiDraft, setIsAiDraft] = useState(false);
+
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -132,6 +158,41 @@ export function DoctorWorkbenchPage() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages.length]);
+
+  useEffect(() => {
+    if (!consultation) return;
+    let active = true;
+    aiClinicalProvider
+      .generateDoctorBrief(consultation, messages)
+      .then((brief) => {
+        if (active) setAiBrief(brief);
+      })
+      .catch((err) => console.error('Failed to generate doctor AI brief:', err));
+    return () => {
+      active = false;
+    };
+  }, [consultation, messages.length]);
+
+  const handleDraftSoapWithAi = async () => {
+    if (!consultation || draftingSoap) return;
+    setDraftingSoap(true);
+    try {
+      const draftNote = await aiClinicalProvider.draftSoapNotes(consultation, messages);
+      setDiagnosis(draftNote.diagnosis);
+      setSubjective(draftNote.subjective);
+      setObjective(draftNote.objective);
+      setAssessment(draftNote.assessment);
+      setPlan(draftNote.plan);
+      setFollowUpAdvice(draftNote.followUpAdvice);
+      setReferPhysical(draftNote.referToPhysicalClinic);
+      setIsAiDraft(true);
+      toast('AI SOAP draft populated. Please review carefully before publishing.', 'success');
+    } catch {
+      toast('Unable to draft SOAP notes right now.', 'error');
+    } finally {
+      setDraftingSoap(false);
+    }
+  };
 
   const handleSend = async (e: FormEvent) => {
     e.preventDefault();
@@ -183,6 +244,17 @@ export function DoctorWorkbenchPage() {
       toast('Please enter a primary diagnosis before completing.', 'error');
       return;
     }
+    const conflicts = aiClinicalProvider.checkAllergyConflicts(
+      consultation.patientMedicalProfile?.allergies ?? [],
+      prescriptions
+    );
+    if (conflicts.length > 0) {
+      toast(
+        `Blocked: ${conflicts[0].medicationName} conflicts with patient allergy (${conflicts[0].matchedAllergy}). Remove it before publishing.`,
+        'error'
+      );
+      return;
+    }
 
     setPublishing(true);
     try {
@@ -226,6 +298,8 @@ export function DoctorWorkbenchPage() {
 
   const allergies = consultation.patientMedicalProfile?.allergies ?? [];
   const isCompleted = consultation.status === 'completed';
+  const allergyConflicts = aiClinicalProvider.checkAllergyConflicts(allergies, prescriptions);
+  const smartQuestions = aiBrief?.suggestedQuestions ?? QUICK_DOCTOR_PHRASES;
 
   return (
     <div className="space-y-4">
@@ -353,13 +427,17 @@ export function DoctorWorkbenchPage() {
 
           {!isCompleted && (
             <div className="border-t border-slate-200 bg-white p-3">
-              <div className="mb-2 flex flex-wrap gap-1">
-                {QUICK_DOCTOR_PHRASES.map((phrase) => (
+              <div className="mb-2 flex flex-wrap items-center gap-1">
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-700">
+                  <Sparkles className="h-3 w-3" />
+                  AI Ask:
+                </span>
+                {smartQuestions.map((phrase) => (
                   <button
                     key={phrase}
                     type="button"
                     onClick={() => setDraft((prev) => (prev ? `${prev} ${phrase}` : phrase))}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-600 hover:border-teal-300 hover:text-teal-800"
+                    className="rounded-full border border-teal-200/80 bg-teal-50/60 px-2 py-0.5 text-[10px] font-medium text-teal-900 hover:bg-teal-100"
                   >
                     + {phrase}
                   </button>
@@ -416,6 +494,35 @@ export function DoctorWorkbenchPage() {
           <div className="flex-1 overflow-y-auto p-4">
             {rightTab === 'chart' ? (
               <div key="right-chart" className="animate-step-enter space-y-4 text-xs">
+                {aiBrief && (
+                  <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-3">
+                    <div className="flex items-center justify-between">
+                      <p className="inline-flex items-center gap-1.5 font-bold text-teal-900">
+                        <Sparkles className="h-3.5 w-3.5 text-teal-600" />
+                        <span>AI Clinical Handoff Brief</span>
+                      </p>
+                      <span className="text-[10px] font-semibold text-teal-700">
+                        {aiBrief.source === 'gemini' ? 'Gemini' : 'Local AI'}
+                      </span>
+                    </div>
+                    <ul className="mt-2 space-y-1 text-slate-700">
+                      {aiBrief.handoffBullets.map((bullet) => (
+                        <li key={bullet}>• {bullet}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {aiBrief.differentials.map((diff) => (
+                        <span
+                          key={diff}
+                          className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-teal-800 shadow-2xs"
+                        >
+                          DDx: {diff}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3">
                   <p className="font-bold text-rose-900">Allergies</p>
                   <p className="mt-1 text-rose-800">
@@ -497,6 +604,46 @@ export function DoctorWorkbenchPage() {
               </div>
             ) : (
               <form key="right-clinical" onSubmit={handleCompleteConsultation} className="animate-step-enter space-y-4 text-xs">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/60 p-2.5">
+                  <div>
+                    <p className="font-bold text-teal-900">AI Documentation Copilot</p>
+                    <p className="text-[10px] text-slate-600">
+                      {isAiDraft
+                        ? 'AI Draft loaded — physician verification required'
+                        : 'Auto-draft SOAP notes from chat & triage'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDraftSoapWithAi}
+                    disabled={draftingSoap}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-teal-600 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{draftingSoap ? 'Drafting...' : 'Draft SOAP'}</span>
+                  </button>
+                </div>
+
+                {allergyConflicts.length > 0 && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border-2 border-rose-500 bg-rose-50 p-3 text-rose-900"
+                  >
+                    <p className="flex items-center gap-1.5 font-bold text-rose-800">
+                      <AlertOctagon className="h-4 w-4 shrink-0 text-rose-600" />
+                      <span>DRUG-ALLERGY CONFLICT DETECTED</span>
+                    </p>
+                    <ul className="mt-1.5 space-y-1 text-[11px]">
+                      {allergyConflicts.map((c) => (
+                        <li key={`${c.medicationName}-${c.matchedAllergy}`}>
+                          <strong>{c.medicationName}</strong> ↔ Allergy:{' '}
+                          <strong>{c.matchedAllergy}</strong> ({c.reason})
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 <div>
                   <label className="block font-semibold text-slate-700">
                     Primary Diagnosis *
