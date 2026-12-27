@@ -470,6 +470,52 @@ export const firebaseDataProvider: MedicoDataProvider = {
     await updateDoc(doc(db, 'Appointments', appointmentId), { status: 'cancelled' });
   },
 
+  async startAppointmentSession(appointmentId) {
+    const { db } = getFirebaseClients();
+    const apptRef = doc(db, 'Appointments', appointmentId);
+    const apptSnap = await getDoc(apptRef);
+    if (!apptSnap.exists()) throw new Error('Appointment not found.');
+    const apptData = apptSnap.data();
+
+    const doctorSnap = await getDoc(doc(db, 'Doctors', String(apptData.doctorId ?? '')));
+    const doctorData = doctorSnap.exists() ? doctorSnap.data() : {};
+    const patientSnap = await getDoc(doc(db, 'Users', String(apptData.patientId ?? '')));
+    const patientData = patientSnap.exists() ? patientSnap.data() : {};
+
+    const consultRef = await addDoc(collection(db, 'Consultations'), {
+      patientId: String(apptData.patientId ?? ''),
+      patientName: String(apptData.patientName ?? 'Patient'),
+      patientAge: typeof patientData.age === 'number' ? patientData.age : null,
+      patientGender: typeof patientData.gender === 'string' ? patientData.gender : null,
+      patientMedicalProfile: patientData.medicalProfile ?? null,
+      doctorId: String(apptData.doctorId ?? ''),
+      doctorName: String(apptData.doctorName ?? doctorData.name ?? 'Doctor'),
+      doctorSpecialty: String(
+        apptData.doctorSpecialty ?? doctorData.specialty ?? 'General Practice'
+      ),
+      doctorLicenseNo: String(doctorData.licenseNo ?? 'MCR-00000A'),
+      status: 'in_progress',
+      appointmentId,
+      createdAt: serverTimestamp(),
+      acceptedAt: serverTimestamp(),
+    });
+
+    await updateDoc(apptRef, { status: 'completed' });
+    await addDoc(collection(consultRef, 'Messages'), {
+      senderId: 'system',
+      senderName: 'MediCo Clinic',
+      senderRole: 'system',
+      text: `Scheduled appointment (${String(apptData.date ?? '')} ${String(
+        apptData.timeSlot ?? ''
+      )}) started. Reason: ${String(apptData.reason ?? '')}`,
+      createdAt: serverTimestamp(),
+    });
+
+    const createdSnap = await getDoc(consultRef);
+    if (!createdSnap.exists()) throw new Error('Failed to create consultation.');
+    return mapConsultation(createdSnap.id, createdSnap.data());
+  },
+
   async createConsultation(patient, doctor, options) {
     const { db } = getFirebaseClients();
     const consultRef = await addDoc(collection(db, 'Consultations'), {

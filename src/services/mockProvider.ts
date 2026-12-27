@@ -20,7 +20,7 @@ import type {
 } from '@/types/models';
 
 const DELIVERY_FEE_SGD = 8;
-const SESSION_STORE_KEY = 'medico_dev_mock_state_v2';
+const SESSION_STORE_KEY = 'medico_dev_mock_state_v3';
 
 // 仅在 DEV mock 模式使用的演示账号口令留存内存，绝不写入浏览器存储
 const demoPasswords = new Map<string, string>([
@@ -278,14 +278,27 @@ function createInitialStore(): MockStore {
       id: 'appt-seed-1',
       patientId: 'patient-demo-1',
       patientName: 'Alex Tan',
+      doctorId: 'doc-tan',
+      doctorName: 'Dr. Evelyn Tan',
+      doctorSpecialty: 'Family Medicine & General Practice',
+      date: getDateOffset(0),
+      timeSlot: '15:30',
+      reason: 'Allergic rhinitis medication review and nasal spray refill',
+      status: 'scheduled',
+      createdAt: Date.now() - 1000 * 60 * 60 * 4,
+    },
+    {
+      id: 'appt-seed-2',
+      patientId: 'patient-demo-1',
+      patientName: 'Alex Tan',
       doctorId: 'doc-rahman',
       doctorName: 'Dr. Aisha Rahman',
       doctorSpecialty: 'Family & Accessibility Care',
       date: getDateOffset(2),
       timeSlot: '10:30',
-      reason: 'Allergic rhinitis medication review and nasal spray refill',
+      reason: 'General wellness check and skin allergy follow-up',
       status: 'scheduled',
-      createdAt: Date.now() - 1000 * 60 * 60 * 4,
+      createdAt: Date.now() - 1000 * 60 * 60 * 2,
     },
   ];
 
@@ -586,6 +599,55 @@ export const mockDataProvider: MedicoDataProvider = {
     const appt = store.appointments.find((a) => a.id === appointmentId);
     if (appt) appt.status = 'cancelled';
     persistStore();
+  },
+
+  async startAppointmentSession(appointmentId) {
+    const appt = store.appointments.find((a) => a.id === appointmentId);
+    if (!appt) throw new Error('Appointment not found.');
+
+    const doctor =
+      store.doctors.find((d) => d.uid === appt.doctorId) ?? store.doctors[0];
+    const patientProfile = Object.values(store.profiles).find(
+      (p) => p.uid === appt.patientId
+    );
+    const linkedReport = appt.symptomReportId
+      ? store.symptomReports.find((r) => r.id === appt.symptomReportId)
+      : store.symptomReports.find((r) => r.patientId === appt.patientId);
+
+    const consultation: Consultation = {
+      id: `consult-${crypto.randomUUID()}`,
+      patientId: appt.patientId,
+      patientName: appt.patientName,
+      patientAge: patientProfile?.age,
+      patientGender: patientProfile?.gender,
+      patientMedicalProfile: patientProfile?.medicalProfile
+        ? structuredClone(patientProfile.medicalProfile)
+        : undefined,
+      doctorId: doctor.uid,
+      doctorName: doctor.name,
+      doctorSpecialty: doctor.specialty,
+      doctorLicenseNo: doctor.licenseNo,
+      status: 'in_progress',
+      symptomReport: linkedReport ? structuredClone(linkedReport) : undefined,
+      appointmentId: appt.id,
+      createdAt: Date.now(),
+      acceptedAt: Date.now(),
+    };
+
+    appt.status = 'completed';
+    store.consultations.unshift(consultation);
+    store.messagesByConsultation[consultation.id] = [
+      {
+        id: `msg-${crypto.randomUUID()}`,
+        senderId: 'system',
+        senderName: 'MediCo Clinic',
+        senderRole: 'system',
+        text: `Scheduled appointment (${appt.date} ${appt.timeSlot}) started by ${doctor.name}. Visit reason: ${appt.reason}`,
+        createdAt: Date.now(),
+      },
+    ];
+    persistStore();
+    return structuredClone(consultation);
   },
 
   async createConsultation(patient, doctor, options) {

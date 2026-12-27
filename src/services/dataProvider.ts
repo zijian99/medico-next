@@ -58,6 +58,7 @@ export interface MedicoDataProvider {
   listAppointmentsForPatient(patientId: string): Promise<Appointment[]>;
   listAppointmentsForDoctor(doctorId: string): Promise<Appointment[]>;
   cancelAppointment(appointmentId: string): Promise<void>;
+  startAppointmentSession(appointmentId: string): Promise<Consultation>;
 
   createConsultation(
     patient: UserProfile,
