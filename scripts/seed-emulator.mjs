@@ -1,5 +1,5 @@
 /**
- * 向本地 Firebase Auth / Firestore Emulator 写入演示账号与医生目录。
+ * 向本地 Firebase Auth / Firestore Emulator 写入完整演示账号、健康档案与医生目录。
  * 运行前先执行 `pnpm emulators`。
  */
 const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'demo-medico-next';
@@ -55,13 +55,42 @@ async function main() {
     postal_code: { stringValue: '569666' },
     age: { integerValue: '29' },
     gender: { stringValue: 'male' },
+    medicalProfile: {
+      mapValue: {
+        fields: {
+          allergies: { arrayValue: { values: [{ stringValue: 'Penicillin' }] } },
+          chronicConditions: { arrayValue: { values: [{ stringValue: 'Allergic Rhinitis' }] } },
+          currentMedications: { arrayValue: { values: [{ stringValue: 'Cetirizine 10mg PRN' }] } },
+          bloodType: { stringValue: 'O+' },
+          emergencyContact: {
+            mapValue: {
+              fields: {
+                name: { stringValue: 'Rachel Tan' },
+                relationship: { stringValue: 'Sister' },
+                phone: { stringValue: '+65 9123 4567' },
+              },
+            },
+          },
+        },
+      },
+    },
   });
 
   await writeDoc(`Doctors/${doctorUid}`, {
     name: { stringValue: 'Dr. Evelyn Tan' },
     email: { stringValue: 'doctor@medico.local' },
-    specialty: { stringValue: 'General Practice' },
+    specialty: { stringValue: 'Family Medicine & General Practice' },
+    licenseNo: { stringValue: 'MCR-18492A' },
+    consultationFee: { integerValue: '25' },
+    bio: { stringValue: '10+ years in primary care and acute respiratory management in Singapore.' },
+    yearsExperience: { integerValue: '11' },
+    languages: {
+      arrayValue: {
+        values: [{ stringValue: 'English' }, { stringValue: 'Mandarin' }],
+      },
+    },
     available: { booleanValue: true },
+    estimatedWaitMins: { integerValue: '5' },
   });
 
   console.log('Seeded Firebase Emulator accounts:');

@@ -1,5 +1,16 @@
 import { Link, Navigate } from 'react-router-dom';
-import { Activity, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import {
+  Accessibility,
+  Activity,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  FileCheck2,
+  MapPin,
+  Pill,
+  ShieldCheck,
+  Stethoscope,
+} from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
 export function HomePage() {
@@ -19,74 +30,152 @@ export function HomePage() {
     );
   }
 
-  const features = [
+  const steps = [
     {
-      icon: MessageSquare,
-      title: 'Live Doctor Consultation',
-      description: 'Connect with an available doctor in real time with optional voice-to-text input.',
-    },
-    {
+      step: '01',
+      title: 'Safe Triage & Body Map',
+      desc: 'Screen out emergency red flags, pinpoint pain areas on front/back body diagrams, and attach temperature & severity.',
       icon: Activity,
-      title: 'Visual Symptom Declaration',
-      description: 'Pinpoint areas of discomfort on an accessible interactive body diagram.',
     },
     {
-      icon: MapPin,
-      title: 'Nearest GP & Polyclinic Finder',
-      description: 'Locate nearby Singapore polyclinics by GPS or 6-digit postal code.',
+      step: '02',
+      title: 'See a Doctor Now or Book',
+      desc: 'Join an on-demand queue with Singapore-registered GPs or schedule a 30-minute consultation slot.',
+      icon: Stethoscope,
+    },
+    {
+      step: '03',
+      title: 'e-MC, Prescriptions & Delivery',
+      desc: 'Receive structured clinical notes, printable Digital MC, medication delivery options, and itemized receipts.',
+      icon: FileCheck2,
     },
   ];
 
   return (
-    <div className="space-y-12 py-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12">
-        <div className="max-w-2xl space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700">
-            <ShieldCheck className="h-4 w-4" />
-            <span>Accessible Telehealth Platform</span>
+    <div className="space-y-14 py-4">
+      <section className="relative overflow-hidden rounded-3xl border border-teal-100 bg-gradient-to-br from-teal-950 via-teal-900 to-slate-900 p-8 text-white shadow-lg sm:p-12 lg:p-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
+              <ShieldCheck className="h-4 w-4" />
+              <span>Accessible Telehealth · Built for Singapore Primary Care</span>
+            </div>
+
+            <h1 className="text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.12]">
+              Consult a doctor online in minutes. Receive digital MC & medication seamlessly.
+            </h1>
+
+            <p className="max-w-xl text-base leading-relaxed text-teal-100/90">
+              Complete pre-consultation triage, share your allergy profile safely, consult licensed
+              doctors in real time, and locate nearby Singapore polyclinics when in-person care is
+              needed.
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition-colors hover:bg-teal-300"
+              >
+                <span>Start Consultation</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/login?role=doctor"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"
+              >
+                <span>Doctor Portal</span>
+              </Link>
+              <Link
+                to="/find-gp"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-medium text-teal-100 hover:bg-white/10"
+              >
+                <MapPin className="h-4 w-4" />
+                <span>Find Nearest Polyclinic</span>
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs text-teal-200/90">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-4 w-4 text-teal-300" />
+                Avg. wait 4–7 mins
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Pill className="h-4 w-4 text-teal-300" />
+                Same-day medication delivery
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Accessibility className="h-4 w-4 text-teal-300" />
+                Large text & voice input built-in
+              </span>
+            </div>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Remote medical consultation built for clarity and ease of use.
-          </h1>
-          <p className="text-base leading-relaxed text-slate-600">
-            MediCo helps patients report mild symptoms, consult doctors through real-time
-            messaging, and locate the nearest Singapore polyclinic when in-person care is advised.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link
-              to="/login"
-              className="rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
-            >
-              Get Started
-            </Link>
-            <Link
-              to="/find-gp"
-              className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              Find Nearest GP
-            </Link>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
+              <p className="text-xs font-semibold tracking-wider text-teal-200 uppercase">
+                Complete Online Clinic Flow
+              </p>
+              <ul className="mt-4 space-y-3.5 text-sm">
+                {[
+                  'Emergency red-flag screening before every consult',
+                  'Drug allergy & chronic condition alerts for doctors',
+                  'Front & back interactive symptom body map',
+                  'Live chat with browser voice-to-text dictation',
+                  'Printable Digital Medical Certificate (e-MC) & Receipt',
+                  'Interactive Singapore polyclinic map (NHG & SingHealth)',
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-2.5 text-teal-50">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-3">
-        {features.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.title}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
-                <Icon className="h-5 w-5" />
+      <section className="space-y-6">
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            How MediCo works
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Designed around clinical safety, clear documentation, and effortless accessibility.
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {steps.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.step} className="card-surface p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-bold tracking-wider text-slate-400">
+                    STEP {item.step}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-base font-bold text-slate-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
               </div>
-              <h2 className="text-base font-semibold text-slate-900">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {item.description}
-              </p>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-rose-200 bg-rose-50/70 p-6">
+        <p className="text-sm font-semibold text-rose-900">
+          Medical Emergency Disclaimer
+        </p>
+        <p className="mt-1 text-sm text-rose-800/90">
+          MediCo is suitable for mild, non-emergency acute illnesses and routine primary care
+          advice. If you experience chest pain, difficulty breathing, sudden weakness, severe
+          bleeding, or loss of consciousness, call <strong>995</strong> or visit the nearest A&E
+          immediately.
+        </p>
       </section>
     </div>
   );

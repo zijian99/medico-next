@@ -1,7 +1,62 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @layer base {
+  :root {
+    --font-scale: 1;
+  }
+
+  html[data-font-scale='large'] {
+    font-size: 112.5%;
+  }
+
+  html[data-font-scale='xl'] {
+    font-size: 125%;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-[#F7FAFC] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
+  }
+
+  html[data-contrast='high'] body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  html[data-contrast='high'] .card-surface {
+    border-color: #0f172a !important;
+    border-width: 2px !important;
+  }
+
+  html[data-reduced-motion='true'] *,
+  html[data-reduced-motion='true'] *::before,
+  html[data-reduced-motion='true'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.card-surface {
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
   }
 }

@@ -1,7 +1,11 @@
 import polyclinicsData from '@/data/polyclinics.json';
 import type { GPClinic, GPClinicWithDistance } from '@/types/models';
 
-const polyclinics: GPClinic[] = polyclinicsData;
+const polyclinics: GPClinic[] = polyclinicsData.map((clinic) => ({
+  ...clinic,
+  cluster: clinic.name.includes('NHG') ? 'NHG' : 'SingHealth',
+}));
+
 let postalIndexCache: Record<string, [number, number]> | null = null;
 
 function toRad(deg: number): number {
@@ -30,7 +34,7 @@ export function getAllPolyclinics(): GPClinic[] {
 export function findNearestPolyclinics(
   latitude: number,
   longitude: number,
-  limit = 5
+  limit = 18
 ): GPClinicWithDistance[] {
   return polyclinics
     .map((clinic) => ({

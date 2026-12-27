@@ -13,6 +13,7 @@ import {
 } from '@/lib/firebase';
 import { dataProvider } from '@/services/dataProvider';
 import type {
+  MedicalProfile,
   RegisterInput,
   UpdateProfileInput,
   UserProfile,
@@ -27,6 +28,7 @@ interface AuthContextValue {
   registerPatient: (input: RegisterInput) => Promise<UserProfile>;
   signOut: () => Promise<void>;
   updateProfile: (input: UpdateProfileInput) => Promise<UserProfile>;
+  updateMedicalProfile: (medicalProfile: MedicalProfile) => Promise<UserProfile>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
@@ -66,10 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const updateProfile = useCallback(
     async (input: UpdateProfileInput) => {
-      if (!user) {
-        throw new Error('Please sign in first.');
-      }
+      if (!user) throw new Error('Please sign in first.');
       const updated = await dataProvider.updatePatientProfile(user.uid, input);
+      setUser(updated);
+      return updated;
+    },
+    [user]
+  );
+
+  const updateMedicalProfile = useCallback(
+    async (medicalProfile: MedicalProfile) => {
+      if (!user) throw new Error('Please sign in first.');
+      const updated = await dataProvider.updateMedicalProfile(user.uid, medicalProfile);
       setUser(updated);
       return updated;
     },
@@ -98,9 +108,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       registerPatient,
       signOut,
       updateProfile,
+      updateMedicalProfile,
       changePassword,
     }),
-    [user, loading, backendMode, signIn, registerPatient, signOut, updateProfile, changePassword]
+    [
+      user,
+      loading,
+      backendMode,
+      signIn,
+      registerPatient,
+      signOut,
+      updateProfile,
+      updateMedicalProfile,
+      changePassword,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -108,8 +129,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside AuthProvider.');
-  }
+  if (!ctx) throw new Error('useAuth must be used inside AuthProvider.');
   return ctx;
 }
