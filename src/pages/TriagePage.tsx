@@ -191,8 +191,15 @@ export function TriagePage() {
         </ol>
       </div>
 
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div
+          className="h-full rounded-full bg-teal-600 transition-all duration-300 ease-out"
+          style={{ width: `${(step / 3) * 100}%` }}
+        />
+      </div>
+
       {step === 1 && (
-        <section className="card-surface space-y-6 p-6 sm:p-8">
+        <section key="step-1" className="animate-step-enter card-surface space-y-6 p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
               <AlertOctagon className="h-5 w-5" />
@@ -283,7 +290,7 @@ export function TriagePage() {
       )}
 
       {step === 2 && (
-        <section className="card-surface grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
+        <section key="step-2" className="animate-step-enter card-surface grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
           <div className="flex flex-col items-center rounded-2xl bg-slate-50 p-6 lg:col-span-5">
             <BodyMap selected={bodyParts} onToggle={toggleBodyPart} />
             <div className="mt-4 flex flex-wrap justify-center gap-1.5">
@@ -430,7 +437,7 @@ export function TriagePage() {
       )}
 
       {step === 3 && (
-        <section className="space-y-5">
+        <section key="step-3" className="animate-step-enter space-y-5">
           {savedReport && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-3.5 text-xs text-emerald-900">
               <div className="flex items-center gap-2">
@@ -468,8 +475,12 @@ export function TriagePage() {
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {filteredDoctors.map((doctor) => (
-              <div key={doctor.uid} className="card-surface flex flex-col justify-between p-6">
+            {filteredDoctors.map((doctor, idx) => (
+              <div
+                key={doctor.uid}
+                style={{ animationDelay: `${idx * 60}ms` }}
+                className="animate-step-enter card-interactive flex flex-col justify-between p-6"
+              >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -479,11 +490,16 @@ export function TriagePage() {
                           : 'bg-slate-100 text-slate-500'
                       }`}
                     >
-                      <span
-                        className={`h-2 w-2 rounded-full ${
-                          doctor.available ? 'bg-emerald-500' : 'bg-slate-400'
-                        }`}
-                      />
+                      <span className="relative flex h-2 w-2">
+                        {doctor.available && (
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                        )}
+                        <span
+                          className={`relative inline-flex h-2 w-2 rounded-full ${
+                            doctor.available ? 'bg-emerald-500' : 'bg-slate-400'
+                          }`}
+                        />
+                      </span>
                       {doctor.available ? 'Online Now' : 'Busy'}
                     </span>
                     <span className="text-sm font-bold text-slate-900">

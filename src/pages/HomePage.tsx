@@ -146,10 +146,14 @@ export function HomePage() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {steps.map((item) => {
+          {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={item.step} className="card-surface p-6">
+              <div
+                key={item.step}
+                style={{ animationDelay: `${idx * 70}ms` }}
+                className="animate-step-enter card-interactive p-6"
+              >
                 <div className="flex items-center justify-between">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
                     <Icon className="h-5 w-5" />

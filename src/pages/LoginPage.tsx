@@ -85,16 +85,22 @@ export function LoginPage() {
           Choose your portal and enter your credentials.
         </p>
 
-        <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+        <div className="relative mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-white shadow-xs transition-transform duration-200 ease-out ${
+              role === 'doctor' ? 'translate-x-full' : 'translate-x-0'
+            }`}
+          />
           <button
             type="button"
             onClick={() => {
               setRole('patient');
               setError(null);
             }}
-            className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-colors ${
+            className={`relative z-10 flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-colors ${
               role === 'patient'
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'text-slate-900'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -107,9 +113,9 @@ export function LoginPage() {
               setRole('doctor');
               setError(null);
             }}
-            className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-colors ${
+            className={`relative z-10 flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-colors ${
               role === 'doctor'
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'text-slate-900'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >

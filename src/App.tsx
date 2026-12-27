@@ -3,6 +3,7 @@ import { AccessibilityProvider } from '@/contexts/AccessibilityContext';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { AppShell } from '@/components/AppShell';
+import { PageTransition } from '@/components/PageTransition';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
@@ -27,6 +28,7 @@ export default function App() {
         <AuthProvider>
           <BrowserRouter>
             <AppShell>
+              <PageTransition>
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
@@ -140,6 +142,7 @@ export default function App() {
                 <Route path="/doctorsidechat" element={<Navigate to="/doctor" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
+              </PageTransition>
             </AppShell>
           </BrowserRouter>
         </AuthProvider>

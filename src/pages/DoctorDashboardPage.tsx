@@ -181,13 +181,13 @@ export function DoctorDashboardPage() {
           No consultations in this queue right now.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div key={tab} className="animate-step-enter space-y-3">
           {visibleConsults.map((item) => {
             const allergies = item.patientMedicalProfile?.allergies ?? [];
             return (
               <div
                 key={item.id}
-                className="card-surface flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
+                className="card-interactive flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">

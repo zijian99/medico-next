@@ -244,10 +244,10 @@ export function FindGPPage() {
                   key={clinic.id}
                   type="button"
                   onClick={() => setSelectedClinic(clinic)}
-                  className={`w-full rounded-2xl border p-4 text-left transition-all ${
+                  className={`w-full rounded-2xl border p-4 text-left transition-all duration-200 ${
                     active
-                      ? 'border-teal-600 bg-teal-50/60 shadow-xs'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-teal-600 bg-teal-50/70 shadow-sm'
+                      : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-sm'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">

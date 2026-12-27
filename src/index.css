@@ -1,9 +1,58 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @layer base {
   :root {
     --font-scale: 1;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   html[data-font-scale='large'] {
@@ -16,6 +65,20 @@
 
   body {
     @apply bg-[#F7FAFC] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
   }
 
   html[data-contrast='high'] body {
@@ -36,10 +99,45 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 .card-surface {
-  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out;
+}
+
+.card-interactive {
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-teal-300/90 hover:shadow-[0_10px_24px_-12px_rgba(13,148,136,0.28)];
+}
+
+.animate-page-enter {
+  animation: page-enter 280ms var(--ease-smooth) both;
+}
+
+.animate-step-enter {
+  animation: page-enter 240ms var(--ease-smooth) both;
+}
+
+.animate-pop-in {
+  animation: pop-in 180ms var(--ease-smooth) both;
+}
+
+.animate-toast-in {
+  animation: toast-in 240ms var(--ease-smooth) both;
+}
+
+.animate-msg-in {
+  animation: msg-in 220ms var(--ease-smooth) both;
 }
 
 @media print {

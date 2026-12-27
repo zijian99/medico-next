@@ -234,7 +234,7 @@ export function ProfilePage() {
       </div>
 
       {tab === 'medical' && (
-        <form onSubmit={handleSaveMedical} className="card-surface space-y-6 p-6 sm:p-8">
+        <form key="tab-medical" onSubmit={handleSaveMedical} className="animate-step-enter card-surface space-y-6 p-6 sm:p-8">
           <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50/70 p-4 text-xs text-rose-900">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
             <span>
@@ -323,7 +323,7 @@ export function ProfilePage() {
       )}
 
       {tab === 'account' && (
-        <form onSubmit={handleProfileSubmit} className="card-surface max-w-xl space-y-4 p-6 sm:p-8">
+        <form key="tab-account" onSubmit={handleProfileSubmit} className="animate-step-enter card-surface max-w-xl space-y-4 p-6 sm:p-8">
           <h2 className="text-base font-bold text-slate-900">Contact & Address Details</h2>
           <div>
             <label htmlFor="prof-name" className="block text-sm font-medium text-slate-700">
@@ -392,7 +392,7 @@ export function ProfilePage() {
       )}
 
       {tab === 'security' && (
-        <form onSubmit={handlePasswordSubmit} className="card-surface max-w-xl space-y-4 p-6 sm:p-8">
+        <form key="tab-security" onSubmit={handlePasswordSubmit} className="animate-step-enter card-surface max-w-xl space-y-4 p-6 sm:p-8">
           <h2 className="text-base font-bold text-slate-900">Change Password</h2>
           <p className="text-xs text-slate-500">
             For account security, you will be signed out after updating your password.

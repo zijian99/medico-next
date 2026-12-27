@@ -151,7 +151,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </button>
 
               {a11yOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
+                <div className="animate-pop-in absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
                   <div className="flex items-center justify-between">
                     <h2 className="text-sm font-semibold text-slate-900">
                       Accessibility Controls

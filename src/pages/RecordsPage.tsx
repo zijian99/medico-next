@@ -67,8 +67,12 @@ export function RecordsPage() {
         </div>
       ) : (
         <div className="space-y-5">
-          {consultations.map((item) => (
-            <article key={item.id} className="card-surface overflow-hidden">
+          {consultations.map((item, idx) => (
+            <article
+              key={item.id}
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="animate-step-enter card-surface overflow-hidden"
+            >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-6 py-4">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">

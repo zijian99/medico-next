@@ -134,7 +134,8 @@ export function PatientDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           to="/triage"
-          className="card-surface group p-5 transition-all hover:border-teal-300 hover:shadow-md"
+          style={{ animationDelay: '0ms' }}
+          className="animate-step-enter card-interactive group p-5"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white">
             <Activity className="h-5 w-5" />
@@ -147,7 +148,8 @@ export function PatientDashboardPage() {
 
         <Link
           to="/appointments"
-          className="card-surface group p-5 transition-all hover:border-teal-300 hover:shadow-md"
+          style={{ animationDelay: '55ms' }}
+          className="animate-step-enter card-interactive group p-5"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white">
             <Calendar className="h-5 w-5" />
@@ -160,7 +162,8 @@ export function PatientDashboardPage() {
 
         <Link
           to="/records"
-          className="card-surface group p-5 transition-all hover:border-teal-300 hover:shadow-md"
+          style={{ animationDelay: '110ms' }}
+          className="animate-step-enter card-interactive group p-5"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white">
             <FileCheck2 className="h-5 w-5" />
@@ -173,7 +176,8 @@ export function PatientDashboardPage() {
 
         <Link
           to="/find-gp"
-          className="card-surface group p-5 transition-all hover:border-teal-300 hover:shadow-md"
+          style={{ animationDelay: '165ms' }}
+          className="animate-step-enter card-interactive group p-5"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white">
             <MapPin className="h-5 w-5" />

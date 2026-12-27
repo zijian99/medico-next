@@ -75,8 +75,9 @@ export function BodyMap({ selected, onToggle, readOnly = false }: BodyMapProps) 
       </div>
 
       <svg
+        key={view}
         viewBox="0 0 220 326"
-        className={readOnly ? 'h-52 w-36 select-none' : 'h-80 w-56 select-none'}
+        className={`animate-step-enter ${readOnly ? 'h-52 w-36' : 'h-80 w-56'} select-none`}
         role="group"
         aria-label={`Interactive human body diagram (${view} view)`}
       >
