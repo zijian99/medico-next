@@ -1,0 +1,164 @@
+[
+  {
+    "id": "amk-nhg",
+    "name": "Ang Mo Kio Polyclinic (NHG)",
+    "address": "Block 723 Ang Mo Kio Avenue 8 #01-4136",
+    "postal": "569666",
+    "contact": "6355-3000",
+    "latitude": 1.374325,
+    "longitude": 103.845678
+  },
+  {
+    "id": "bedok-sh",
+    "name": "Bedok Polyclinic (SingHealth)",
+    "address": "Block 212 Bedok North Street 1 #03-147",
+    "postal": "469662",
+    "contact": "6243-6740 (General), 6643-6969 (Appt)",
+    "latitude": 1.326624,
+    "longitude": 103.931806
+  },
+  {
+    "id": "bb-nhg",
+    "name": "Bukit Batok Polyclinic (NHG)",
+    "address": "50 Bukit Batok West Avenue 3",
+    "postal": "659164",
+    "contact": "6355-3000",
+    "latitude": 1.352015,
+    "longitude": 103.747822
+  },
+  {
+    "id": "bm-sh",
+    "name": "Bukit Merah Polyclinic (SingHealth)",
+    "address": "Block 163 Bukit Merah Central #04-3565",
+    "postal": "150163",
+    "contact": "6271-3911 (General), 6643-6969 (Appt)",
+    "latitude": 1.283881,
+    "longitude": 103.81694
+  },
+  {
+    "id": "cck-nhg",
+    "name": "Choa Chu Kang Polyclinic (NHG)",
+    "address": "2 Teck Whye Crescent",
+    "postal": "688846",
+    "contact": "6355-3000",
+    "latitude": 1.382341,
+    "longitude": 103.750777
+  },
+  {
+    "id": "clementi-nhg",
+    "name": "Clementi Polyclinic (NHG)",
+    "address": "Block 451 Clementi Avenue 3 #02-307",
+    "postal": "120451",
+    "contact": "6355-3000",
+    "latitude": 1.312483,
+    "longitude": 103.765477
+  },
+  {
+    "id": "geylang-sh",
+    "name": "Geylang Polyclinic (SingHealth)",
+    "address": "21 Geylang East Central",
+    "postal": "389707",
+    "contact": "6842-2440 (General), 6643-6969 (Appt)",
+    "latitude": 1.319494,
+    "longitude": 103.887166
+  },
+  {
+    "id": "hougang-nhg",
+    "name": "Hougang Polyclinic (NHG)",
+    "address": "89 Hougang Avenue 4",
+    "postal": "538829",
+    "contact": "6355-3000",
+    "latitude": 1.369907,
+    "longitude": 103.889001
+  },
+  {
+    "id": "jurong-nhg",
+    "name": "Jurong Polyclinic (NHG)",
+    "address": "190 Jurong East Avenue 1",
+    "postal": "609788",
+    "contact": "6355-3000",
+    "latitude": 1.34972,
+    "longitude": 103.730718
+  },
+  {
+    "id": "mp-sh",
+    "name": "Marine Parade Polyclinic (SingHealth)",
+    "address": "Block 80 Marine Parade #01-792",
+    "postal": "440080",
+    "contact": "6345-0049 (General), 6643-6969 (Appt)",
+    "latitude": 1.302226,
+    "longitude": 103.90788
+  },
+  {
+    "id": "outram-sh",
+    "name": "Outram Polyclinic (SingHealth)",
+    "address": "No.3 Second Hospital Avenue",
+    "postal": "168937",
+    "contact": "6435-3980 (General), 6643-6969 (Appt)",
+    "latitude": 1.279373,
+    "longitude": 103.838388
+  },
+  {
+    "id": "pr-sh",
+    "name": "Pasir Ris Polyclinic (SingHealth)",
+    "address": "1 Pasir Ris Drive 4 #01-11",
+    "postal": "519457",
+    "contact": "6585-5390 (General), 6643-6969 (Appt)",
+    "latitude": 1.368587,
+    "longitude": 103.959205
+  },
+  {
+    "id": "qt-sh",
+    "name": "Queenstown Polyclinic (SingHealth)",
+    "address": "580 Stirling Road",
+    "postal": "148958",
+    "contact": "6471-9530 (General), 6643-6969 (Appt)",
+    "latitude": 1.298475,
+    "longitude": 103.800958
+  },
+  {
+    "id": "sk-sh",
+    "name": "Sengkang Polyclinic (SingHealth)",
+    "address": "2 Sengkang Square #01-06 Sengkang Community Hub",
+    "postal": "545025",
+    "contact": "6315-3500 (General), 6643-6969 (Appt)",
+    "latitude": 1.392692,
+    "longitude": 103.894328
+  },
+  {
+    "id": "tampines-sh",
+    "name": "Tampines Polyclinic (SingHealth)",
+    "address": "1 Tampines Street 41",
+    "postal": "529203",
+    "contact": "6786-4070 (General), 6643-6969 (Appt)",
+    "latitude": 1.357301,
+    "longitude": 103.945905
+  },
+  {
+    "id": "tp-nhg",
+    "name": "Toa Payoh Polyclinic (NHG)",
+    "address": "Block 2003 Lorong 8 Toa Payoh",
+    "postal": "319260",
+    "contact": "6355-3000",
+    "latitude": 1.334497,
+    "longitude": 103.858989
+  },
+  {
+    "id": "woodlands-nhg",
+    "name": "Woodlands Polyclinic (NHG)",
+    "address": "10 Woodlands Street 31",
+    "postal": "738579",
+    "contact": "6355-3000",
+    "latitude": 1.430893,
+    "longitude": 103.775213
+  },
+  {
+    "id": "yishun-nhg",
+    "name": "Yishun Polyclinic (NHG)",
+    "address": "100 Yishun Central",
+    "postal": "768898",
+    "contact": "6355-3000",
+    "latitude": 1.430359,
+    "longitude": 103.839191
+  }
+]

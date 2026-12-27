@@ -1,0 +1,63 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isDoctor() {
+      return isSignedIn() && exists(/databases/$(database)/documents/Doctors/$(request.auth.uid));
+    }
+
+    // 患者档案仅本人可读改，医生可读以支持问诊上下文
+    match /Users/{userId} {
+      allow read: if isOwner(userId) || isDoctor();
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+
+      match /SymptomReports/{reportId} {
+        allow read: if isOwner(userId) || isDoctor();
+        allow create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+    }
+
+    // 医生目录登录后可读，仅医生本人可更新自身档案
+    match /Doctors/{doctorId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(doctorId);
+      allow delete: if false;
+    }
+
+    // 顶层问诊会话与消息集合，仅会话内的患者和医生可读写
+    match /Consultations/{consultId} {
+      allow read: if isSignedIn() && (
+        resource.data.patientId == request.auth.uid ||
+        resource.data.doctorId == request.auth.uid
+      );
+      allow create: if isSignedIn() && request.resource.data.patientId == request.auth.uid;
+      allow update: if isSignedIn() && (
+        resource.data.patientId == request.auth.uid ||
+        resource.data.doctorId == request.auth.uid
+      );
+      allow delete: if false;
+
+      match /Messages/{messageId} {
+        allow read, create: if isSignedIn() && (
+          get(/databases/$(database)/documents/Consultations/$(consultId)).data.patientId == request.auth.uid ||
+          get(/databases/$(database)/documents/Consultations/$(consultId)).data.doctorId == request.auth.uid
+        );
+        allow update, delete: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
