@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+/* 统一品牌色板：将主色映射为沉稳清爽的医疗蓝（Clinical Blue），取代偏绿的默认 teal */
+@theme {
+  --color-teal-50: #f0f7ff;
+  --color-teal-100: #e0effe;
+  --color-teal-200: #bae0fd;
+  --color-teal-300: #7cc8fb;
+  --color-teal-400: #38adf7;
+  --color-teal-500: #0e8ee6;
+  --color-teal-600: #026ec7;
+  --color-teal-700: #0357a1;
+  --color-teal-800: #074985;
+  --color-teal-900: #0c3d6e;
+  --color-teal-950: #082747;
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -64,7 +79,7 @@
   }
 
   body {
-    @apply bg-[#F7FAFC] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
+    @apply bg-[#F5F9FC] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
   }
 
   button,
@@ -117,7 +132,7 @@
 }
 
 .card-interactive {
-  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-teal-300/90 hover:shadow-[0_10px_24px_-12px_rgba(13,148,136,0.28)];
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-teal-300/90 hover:shadow-[0_10px_24px_-12px_rgba(2,110,199,0.22)];
 }
 
 .animate-page-enter {

@@ -53,19 +53,19 @@ export function HomePage() {
 
   return (
     <div className="space-y-14 py-4">
-      <section className="relative overflow-hidden rounded-3xl border border-teal-100 bg-gradient-to-br from-teal-950 via-teal-900 to-slate-900 p-8 text-white shadow-lg sm:p-12 lg:p-16">
+      <section className="relative overflow-hidden rounded-3xl border border-teal-100 bg-gradient-to-br from-white via-[#F4F9FF] to-[#E6F2FE] p-8 text-slate-900 shadow-[0_12px_36px_-20px_rgba(2,110,199,0.22)] sm:p-12 lg:p-16">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
-              <ShieldCheck className="h-4 w-4" />
-              <span>Accessible Telehealth · Built for Singapore Primary Care</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-teal-800 shadow-2xs">
+              <ShieldCheck className="h-4 w-4 text-teal-600" />
+              <span>Accessible Telehealth · Singapore Primary Care Clinic</span>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.12]">
-              Consult a doctor online in minutes. Receive digital MC & medication seamlessly.
+            <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12]">
+              Consult a doctor online in minutes. Receive digital MC &amp; medication seamlessly.
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-teal-100/90">
+            <p className="max-w-xl text-base leading-relaxed text-slate-600">
               Complete pre-consultation triage, share your allergy profile safely, consult licensed
               doctors in real time, and locate nearby Singapore polyclinics when in-person care is
               needed.
@@ -74,45 +74,45 @@ export function HomePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition-colors hover:bg-teal-300"
+                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
               >
                 <span>Start Consultation</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/login?role=doctor"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-teal-300 hover:bg-teal-50/50"
               >
                 <span>Doctor Portal</span>
               </Link>
               <Link
                 to="/find-gp"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-medium text-teal-100 hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-white/70 px-5 py-3 text-sm font-medium text-teal-800 hover:bg-white"
               >
                 <MapPin className="h-4 w-4" />
                 <span>Find Nearest Polyclinic</span>
               </Link>
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs text-teal-200/90">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-600">
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-teal-300" />
+                <Clock className="h-4 w-4 text-teal-600" />
                 Avg. wait 4–7 mins
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Pill className="h-4 w-4 text-teal-300" />
+                <Pill className="h-4 w-4 text-teal-600" />
                 Same-day medication delivery
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Accessibility className="h-4 w-4 text-teal-300" />
-                Large text & voice input built-in
+                <Accessibility className="h-4 w-4 text-teal-600" />
+                Large text &amp; voice input built-in
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-              <p className="text-xs font-semibold tracking-wider text-teal-200 uppercase">
+            <div className="rounded-2xl border border-teal-100 bg-white/95 p-6 shadow-[0_8px_28px_-14px_rgba(12,61,110,0.16)]">
+              <p className="text-xs font-bold tracking-wider text-teal-700 uppercase">
                 Complete Online Clinic Flow
               </p>
               <ul className="mt-4 space-y-3.5 text-sm">
@@ -124,8 +124,8 @@ export function HomePage() {
                   'Printable Digital Medical Certificate (e-MC) & Receipt',
                   'Interactive Singapore polyclinic map (NHG & SingHealth)',
                 ].map((line) => (
-                  <li key={line} className="flex items-start gap-2.5 text-teal-50">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                  <li key={line} className="flex items-start gap-2.5 text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
                     <span>{line}</span>
                   </li>
                 ))}
